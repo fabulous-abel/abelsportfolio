@@ -90,12 +90,11 @@ function svgDataUrl(gradient: string, title: string) {
 
 export function Projects() {
   const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<(typeof projects)[number] | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    if (!root.current || !track.current || prefersReducedMotion()) return;
+    if (!root.current || prefersReducedMotion()) return;
     const context = gsap.context(() => {
       gsap.from(".project-card", {
         y: 42,
@@ -112,19 +111,6 @@ export function Projects() {
         scrollTrigger: { trigger: root.current, start: "top 76%" }
       });
 
-      const distance = () => Math.max(0, track.current!.scrollWidth - window.innerWidth + 48);
-      gsap.to(track.current, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: root.current,
-          pin: true,
-          scrub: 0.8,
-          start: "top top",
-          end: () => `+=${distance() + window.innerHeight * 0.5}`,
-          invalidateOnRefresh: true
-        }
-      });
       if (progress.current) {
         gsap.fromTo(
           progress.current,
@@ -134,8 +120,8 @@ export function Projects() {
             ease: "none",
             scrollTrigger: {
               trigger: root.current,
-              start: "top top",
-              end: () => `+=${distance() + window.innerHeight * 0.5}`,
+              start: "top 80%",
+              end: "bottom 55%",
               scrub: 0.8
             }
           }
@@ -157,15 +143,15 @@ export function Projects() {
           <div ref={progress} className="h-full origin-left rounded-full bg-gradient-to-r from-indigo-electric to-cyan-electric" />
         </div>
       </div>
-      <div ref={track} className="flex w-max gap-6 px-5 sm:px-[max(1.25rem,calc((100vw-1200px)/2))]">
+      <div className="container grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project, index) => (
           <motion.article
             key={project.title}
-            className="project-card glass group w-[82vw] max-w-[520px] rounded-2xl p-4 sm:w-[520px]"
+            className="project-card glass group rounded-2xl p-4"
             whileHover={{ y: -10, rotateX: 2, rotateY: index % 2 ? -3 : 3 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
           >
-            <button className="block w-full text-left" onClick={() => setSelected(project)}>
+            <a className="block w-full text-left" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`}>
               <div className="project-shine relative aspect-[16/10] overflow-hidden rounded-xl">
                 <Image
                   src={svgDataUrl(project.image, project.title)}
@@ -192,7 +178,23 @@ export function Projects() {
                   ))}
                 </div>
               </div>
-            </button>
+            </a>
+            <div className="mt-2 flex flex-wrap gap-3 px-2 pb-2">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-indigo-electric px-4 text-sm font-semibold text-white shadow-glow transition hover:scale-[1.03]"
+              >
+                Visit website <ExternalLink size={16} />
+              </a>
+              <button
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-glass-border bg-white/5 px-4 text-sm font-semibold text-white/80 transition hover:border-cyan-electric/60 hover:text-white"
+                onClick={() => setSelected(project)}
+              >
+                View details
+              </button>
+            </div>
           </motion.article>
         ))}
       </div>
