@@ -10,6 +10,7 @@ const links = [
   ["Home", "hero"],
   ["About", "about"],
   ["Projects", "projects"],
+  ["Certificates", "certificates"],
   ["Experience", "experience"],
   ["Contact", "contact"]
 ];

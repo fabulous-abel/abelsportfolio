@@ -88,6 +88,54 @@ function svgDataUrl(gradient: string, title: string) {
   `)}`;
 }
 
+function LiveSitePreview({
+  project,
+  className,
+  scale = 0.34
+}: {
+  project: (typeof projects)[number];
+  className?: string;
+  scale?: number;
+}) {
+  return (
+    <div className={cn("project-shine relative overflow-hidden rounded-xl bg-slate-950", className)}>
+      <Image
+        src={svgDataUrl(project.image, project.title)}
+        alt={`${project.title} fallback preview`}
+        fill
+        className="object-cover"
+        sizes="(max-width: 640px) 82vw, 520px"
+      />
+      <div className="absolute left-4 right-4 top-3 z-10 flex h-8 items-center gap-2 rounded-t-lg border border-white/10 bg-slate-950/90 px-3 backdrop-blur">
+        <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+        <span className="h-2.5 w-2.5 rounded-full bg-yellow-300" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+        <span className="ml-2 truncate rounded-full bg-white/8 px-3 py-1 text-[10px] text-white/60">
+          {project.url.replace("https://", "")}
+        </span>
+      </div>
+      <div className="absolute inset-x-4 bottom-4 top-11 overflow-hidden rounded-b-lg border border-white/10 bg-white">
+        <iframe
+          title={`${project.title} live front page preview`}
+          src={project.url}
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          className="pointer-events-none origin-top-left border-0 bg-white"
+          style={{
+            width: `${100 / scale}%`,
+            height: `${100 / scale}%`,
+            transform: `scale(${scale})`
+          }}
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 h-20 rounded-b-lg bg-gradient-to-t from-slate-950/50 to-transparent" />
+      <div className="absolute bottom-6 left-6 rounded-full border border-white/15 bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white/75 backdrop-blur">
+        Live front page
+      </div>
+    </div>
+  );
+}
+
 export function Projects() {
   const root = useRef<HTMLElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -151,16 +199,11 @@ export function Projects() {
             whileHover={{ y: -10, rotateX: 2, rotateY: index % 2 ? -3 : 3 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
           >
-            <a className="block w-full text-left" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`}>
-              <div className="project-shine relative aspect-[16/10] overflow-hidden rounded-xl">
-                <Image
-                  src={svgDataUrl(project.image, project.title)}
-                  alt={`${project.title} interface preview`}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105 group-hover:[transform:scale(1.05)_rotateX(4deg)_rotateY(-5deg)]"
-                  sizes="(max-width: 640px) 82vw, 520px"
-                />
-              </div>
+            <div className="block w-full text-left">
+              <LiveSitePreview
+                project={project}
+                className="aspect-[16/10] transition duration-500 group-hover:scale-105 group-hover:[transform:scale(1.05)_rotateX(4deg)_rotateY(-5deg)]"
+              />
               <div className="p-2 pt-5">
                 <div className="flex items-center justify-between gap-4">
                   <div>
@@ -178,7 +221,7 @@ export function Projects() {
                   ))}
                 </div>
               </div>
-            </a>
+            </div>
             <div className="mt-2 flex flex-wrap gap-3 px-2 pb-2">
               <a
                 href={project.url}
@@ -205,7 +248,7 @@ export function Projects() {
             <Badge>{selected.type}</Badge>
             <h3 className="mt-5 text-3xl font-semibold">{selected.title}</h3>
             <p className="mt-4 max-w-2xl text-slate-300">{selected.summary}</p>
-            <div className={cn("project-art mt-6 h-64 rounded-xl", selected.image)} style={{ background: selected.image }} />
+            <LiveSitePreview project={selected} className="mt-6 aspect-[16/9]" scale={0.52} />
             <div className="mt-6 flex flex-wrap gap-2">
               {selected.stack.map((item) => (
                 <span key={item} className="rounded-full border border-glass-border px-3 py-1 text-sm text-white/75">

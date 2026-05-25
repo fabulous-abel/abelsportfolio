@@ -28,26 +28,7 @@ export function createLenis() {
   });
   gsap.ticker.lagSmoothing(0);
 
-  ScrollTrigger.scrollerProxy(document.documentElement, {
-    scrollTop(value) {
-      if (arguments.length && typeof value === "number") {
-        lenis?.scrollTo(value, { immediate: true });
-      }
-      return window.scrollY;
-    },
-    getBoundingClientRect() {
-      return {
-        top: 0,
-        left: 0,
-        width: window.innerWidth,
-        height: window.innerHeight
-      };
-    },
-    pinType: document.documentElement.style.transform ? "transform" : "fixed"
-  });
-
-  ScrollTrigger.defaults({ scroller: document.documentElement });
-  ScrollTrigger.refresh();
+  requestAnimationFrame(() => ScrollTrigger.refresh());
   return lenis;
 }
 

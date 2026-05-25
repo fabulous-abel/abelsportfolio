@@ -50,7 +50,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <HeroCanvas />
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,15,30,.96),rgba(10,15,30,.58),rgba(10,15,30,.88))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,15,30,.88),rgba(10,15,30,.38),rgba(10,15,30,.66))]" />
       <div className="hero-grid absolute inset-0 bg-radial-grid bg-[length:28px_28px] opacity-20" />
 
       <div className="container relative z-10 pb-20 pt-28">
